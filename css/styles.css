@@ -142,6 +142,21 @@ body.beth-mode .hero-title-beth { display: inline; }
 .project-tools ul { display: grid; gap: .8rem; margin-top: 2rem; padding: 0; list-style: none; }
 .project-tools li { border-top: 1px solid rgba(23, 35, 31, .18); padding-top: .8rem; font-size: .9rem; font-weight: 600; }
 .project-footer { border-top: 1px solid rgba(23, 35, 31, .12); padding-top: 2rem; padding-bottom: 2.5rem; }
+.project-subsection { display: grid; gap: .6rem; margin-top: 2.25rem; }
+.project-subsection:first-of-type { margin-top: 1.5rem; }
+.project-subsection h3 { font-size: 1.05rem; font-weight: 700; }
+.project-subsection p { max-width: 42rem; margin-top: 0; color: var(--color-text-muted); font-size: 1rem; line-height: 1.85; }
+.project-inline-image { display: grid; place-items: center; gap: .5rem; width: 100%; max-width: 42rem; margin-top: 1.5rem; padding: 2.75rem 1.5rem; border: 1px dashed rgba(23, 35, 31, .3); border-radius: var(--radius-panel); background: var(--color-surface); text-align: center; }
+.project-inline-image span { font-family: var(--font-label); font-size: .65rem; font-weight: 700; letter-spacing: .16em; color: var(--color-text-muted); }
+.project-inline-image p { margin: 0; max-width: none; color: var(--color-text-muted); font-size: .85rem; line-height: 1.5; }
+.project-stat-row { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 1.75rem; }
+.project-stat { display: grid; gap: .2rem; }
+.project-stat strong { font-size: clamp(2rem, 5vw, 3rem); line-height: 1; }
+.project-stat span { font-family: var(--font-label); font-size: .68rem; font-weight: 700; letter-spacing: .14em; color: var(--color-text-muted); }
+body.beth-mode .project-subsection p { margin-right: auto; margin-left: auto; }
+body.beth-mode .project-inline-image { margin-right: auto; margin-left: auto; }
+body.beth-mode .project-stat-row { justify-content: center; }
+body.designer-mode .project-inline-image { border-radius: var(--radius-panel); }
 
 @media (max-width: 700px) {
 	.project-header, .project-footer { padding-right: 1.5rem; padding-left: 1.5rem; }
