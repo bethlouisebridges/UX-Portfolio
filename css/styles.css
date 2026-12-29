@@ -145,17 +145,22 @@ body.beth-mode .hero-art-spheres { position: relative; display: block; min-heigh
 .project-intro h1 { max-width: 52rem; margin-top: 1rem; font-size: clamp(3.5rem, 9vw, 8rem); line-height: .9; }
 .project-intro-summary { max-width: 38rem; margin-top: 2rem; color: var(--color-text-muted); font-size: 1.15rem; line-height: 1.8; }
 .project-image-placeholder { display: grid; place-items: center; min-height: min(60vw, 42rem); max-width: 80rem; margin: 0 auto; background: var(--color-project1); color: var(--color-background); }
-.project-image-placeholder > div { display: grid; place-items: center; gap: .75rem; width: min(80%, 24rem); aspect-ratio: 4 / 3; border: 1px dashed rgba(247, 246, 241, .65); text-align: center; }
+.project-image-placeholder > div { display: grid; place-items: center; gap: .75rem; width: min(80%, 24rem); aspect-ratio: 4 / 3; border: 1px dashed rgba(247, 246, 241, .65); text-align: center; overflow: hidden; }
+.project-image-placeholder > div img { width: 100%; height: 100%; object-fit: cover; }
+/* Once a real photo fills a placeholder frame, swap the dashed "add image" border for a subtle solid edge. */
+.project-image-placeholder.has-image > div { width: min(92%, 44rem); aspect-ratio: 8 / 5; border-style: solid; border-color: rgba(247, 246, 241, .35); }
+.project-inline-image.has-image { padding: 0; border-style: solid; border-color: rgba(23, 35, 31, .08); }
 .project-image-placeholder span { color: var(--color-primary); font-family: var(--font-label); font-size: .7rem; font-weight: 700; letter-spacing: .18em; }
 .project-image-placeholder p { max-width: 10rem; font-size: .85rem; line-height: 1.5; }
-.project-detail-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(16rem, .6fr); gap: 6rem; max-width: 64rem; margin: 0 auto; padding: 7rem 2.5rem; }
+.project-detail-grid { display: block; max-width: 48rem; margin: 0 auto; padding: 7rem 2.5rem; }
 .project-detail-copy { display: grid; gap: 6rem; }
 .project-section h2, .project-tools h2 { margin-top: .8rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; }
 .project-section p:not(.eyebrow) { max-width: 42rem; margin-top: 1.5rem; color: var(--color-text-muted); font-size: 1rem; line-height: 1.9; }
-.project-tools { align-self: start; padding: 1.75rem; background: var(--color-surface); }
-.project-tools h2 { font-size: 2rem; }
-.project-tools ul { display: grid; gap: .8rem; margin-top: 2rem; padding: 0; list-style: none; }
-.project-tools li { border-top: 1px solid rgba(23, 35, 31, .18); padding-top: .8rem; font-size: .9rem; font-weight: 600; }
+/* "What I used" is folded into the page flow as a compact chip row rather than a tall side column. */
+.project-tools { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid rgba(23, 35, 31, .12); }
+.project-tools h2 { font-size: 1.1rem; }
+.project-tools ul { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; padding: 0; list-style: none; }
+.project-tools li { border-top: none; padding: .5rem 1.1rem; border-radius: 999px; background: var(--color-surface); font-size: .85rem; font-weight: 600; }
 .project-footer { border-top: 1px solid rgba(23, 35, 31, .12); padding-top: 2rem; padding-bottom: 2.5rem; }
 .project-subsection { display: grid; gap: .6rem; margin-top: 2.25rem; }
 .project-subsection:first-of-type { margin-top: 1.5rem; }
@@ -164,13 +169,15 @@ body.beth-mode .hero-art-spheres { position: relative; display: block; min-heigh
 .project-inline-image { display: grid; place-items: center; gap: .5rem; width: 100%; max-width: 42rem; margin-top: 1.5rem; padding: 2.75rem 1.5rem; border: 1px dashed rgba(23, 35, 31, .3); border-radius: var(--radius-panel); background: var(--color-surface); text-align: center; overflow: hidden; }
 .project-inline-image span { font-family: var(--font-label); font-size: .65rem; font-weight: 700; letter-spacing: .16em; color: var(--color-text-muted); }
 .project-inline-image p { margin: 0; max-width: none; color: var(--color-text-muted); font-size: .85rem; line-height: 1.5; }
-.project-inline-image img { width: 100%; height: 100%; object-fit: cover; }
-/* Shape/size variants so different asset types (diagrams, screenshots, phone mockups) get a sensible, responsive box. */
-.project-inline-image--wide { max-width: 48rem; aspect-ratio: 16 / 9; padding: 1.5rem; }
-.project-inline-image--square { max-width: 22rem; aspect-ratio: 1 / 1; padding: 1.5rem; }
-.project-inline-image--tall { max-width: 16rem; aspect-ratio: 9 / 16; padding: 1.5rem; }
-.project-inline-image-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.25rem; margin-top: 1.5rem; }
+.project-inline-image img { width: 100%; height: 100%; object-fit: contain; background: var(--color-surface); }
+/* Three size/shape variants, matched to the real aspect ratios of the asset types we actually have (diagrams & banners, landscape slides/photos, portrait app screens). object-fit: contain so nothing is ever cropped — diagrams and on-image text stay fully legible. */
+.project-inline-image--banner { max-width: 56rem; aspect-ratio: 2.35 / 1; padding: 1.5rem; }
+.project-inline-image--landscape { max-width: 34rem; aspect-ratio: 8 / 5; padding: 1.5rem; }
+.project-inline-image--portrait { max-width: 15rem; aspect-ratio: 3 / 5; padding: 1.5rem; }
+.project-inline-image-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-top: 1.5rem; }
 .project-inline-image-row .project-inline-image { margin-top: 0; flex: 1 1 14rem; }
+.project-inline-image-row .project-inline-image--landscape { flex: 1 1 18rem; }
+.project-inline-image-row .project-inline-image--portrait { flex: 1 1 12rem; }
 body.beth-mode .project-inline-image-row { justify-content: center; }
 .project-stat-row { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 1.75rem; }
 .project-stat { display: grid; gap: .2rem; }
@@ -181,22 +188,41 @@ body.beth-mode .project-inline-image { margin-right: auto; margin-left: auto; }
 body.beth-mode .project-stat-row { justify-content: center; }
 body.designer-mode .project-inline-image { border-radius: var(--radius-panel); }
 
+/* Numbered insight cards: a 3(ish)-up module for grouped mini-points (personas, research questions, principles, learnings) instead of stacked paragraphs. */
+.insight-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2.5rem 2rem; margin-top: 2rem; }
+.insight-card { display: grid; gap: .6rem; }
+.insight-card .insight-number { font-family: var(--font-label); font-size: .95rem; font-weight: 700; letter-spacing: .08em; color: var(--color-text-muted); }
+.insight-card .insight-icon { font-size: 1.5rem; line-height: 1; }
+.insight-card h4 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.insight-card p { margin: 0; max-width: none; color: var(--color-text-muted); font-size: .95rem; line-height: 1.75; }
+body.beth-mode .insight-card { text-align: center; }
+body.beth-mode .insight-row { justify-items: center; }
+
+/* Pull-statement: a big editorial line used to break up long text, rather than another same-size paragraph. */
+.pull-statement { max-width: 46rem; margin: 3rem auto; font-family: var(--font-heading); font-style: var(--font-heading-style); font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.25; font-weight: 600; }
+body.designer-mode .pull-statement { margin-left: 0; text-align: left; }
+
+/* Finale stats: the closing numbers get a bold, oversized treatment rather than a small row. */
+.project-stat-row--finale { gap: 3rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(23, 35, 31, .12); }
+.project-stat-row--finale .project-stat strong { font-size: clamp(3.5rem, 10vw, 6.5rem); }
+
+
 @media (max-width: 700px) {
 	.project-header, .project-footer { padding-right: 1.5rem; padding-left: 1.5rem; }
 	.project-intro { padding: 4rem 1.5rem 3rem; }
 	.project-image-placeholder { min-height: 26rem; }
-	.project-detail-grid { display: block; padding: 4.5rem 1.5rem; }
+	.project-detail-grid { padding: 4.5rem 1.5rem; }
 	.project-detail-copy { gap: 4.5rem; }
-	.project-tools { margin-top: 4.5rem; }
-	.project-inline-image--wide { aspect-ratio: 4 / 3; }
+	.project-inline-image--banner, .project-inline-image--landscape { aspect-ratio: 4 / 3; }
 	.project-inline-image-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; }
 	.project-inline-image-row .project-inline-image { flex: 0 0 min(70vw, 14rem); scroll-snap-align: start; }
+	.project-inline-image-row .project-inline-image--portrait { flex: 0 0 min(50vw, 11rem); }
 }
 
 /* Shared surfaces use the active mode's geometry. */
-.project-visual, .project-image-placeholder, .project-tools { border-radius: var(--radius-panel); }
+.project-visual, .project-image-placeholder { border-radius: var(--radius-panel); }
 .project-image-placeholder { box-shadow: var(--shadow-card); }
-.project-tools { box-shadow: var(--shadow-card); }
+.project-tools li { border-radius: 999px; }
 
 /* Human Beth adds softer, sea-glass shapes and a warmer editorial rhythm. */
 body.beth-mode .hero-art { box-shadow: 0 1.5rem 3rem var(--color-shadow-soft); }
@@ -207,7 +233,7 @@ body.beth-mode .art-card-top { transform: rotate(-3deg); }
 body.beth-mode .art-card-bottom { transform: rotate(4deg); }
 body.beth-mode .project-visual { border: 2px solid var(--color-text); }
 body.beth-mode .project-image-placeholder { border: 2px solid var(--color-text); }
-body.beth-mode .project-tools { border: 1px solid var(--color-text); }
+body.beth-mode .project-tools li { border: 1px solid var(--color-text); background: transparent; }
 body.beth-mode .eyebrow { letter-spacing: .1em; }
 
 /* Beth Mode turns the 2x2 selected-work grid into four leaf petals that meet in the middle like a flower. */
@@ -247,8 +273,9 @@ body.beth-mode .approach-section { text-align: center; }
 body.beth-mode .approach-item { text-align: center; }
 body.beth-mode .approach-item p { margin-right: auto; margin-left: auto; }
 body.beth-mode .project-intro, body.beth-mode .project-section, body.beth-mode .project-tools { text-align: center; }
+body.beth-mode .project-intro h1 { margin-right: auto; margin-left: auto; }
 body.beth-mode .project-intro-summary, body.beth-mode .project-section p:not(.eyebrow) { margin-right: auto; margin-left: auto; }
-body.beth-mode .project-tools ul { text-align: left; }
+body.beth-mode .project-tools ul { justify-content: center; }
 body.beth-mode .project-footer { justify-content: center; }
 body.beth-mode .project-header { text-align: center; }
 
